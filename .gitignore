@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+coverage.xml
+report.xml
+.pytest_cache/
+.terraform/
+*.tfstate*
+.idea/
+.vscode/
+.DS_Store
+node_modules/

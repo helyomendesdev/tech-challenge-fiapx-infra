@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop, feature/*, fix/*, feat/*]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  terraform-check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: terraform fmt
+        run: terraform fmt -check -recursive
+      - name: terraform init
+        run: terraform init -backend=false
+      - name: terraform validate
+        run: terraform validate
+      - name: SonarCloud scan
+        env:
+          SONAR_TOKEN: ${ secrets.SONAR_TOKEN }
+        if: ${ env.SONAR_TOKEN != '' }
+        uses: SonarSource/sonarqube-scan-action@2f77a1ec69fb1d595b06f35ab27e97605bdef703 # v5
+        env:
+          SONAR_HOST_URL: https://sonarcloud.io
