@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main, develop]
 
+env:
+  # No env do workflow (e nao do passo) para o `if:` do scan enxergar.
+  SONAR_TOKEN: ${{secrets.SONAR_TOKEN}}
+
 jobs:
   terraform-check:
     runs-on: ubuntu-latest
@@ -22,8 +26,6 @@ jobs:
       - name: terraform validate
         run: terraform validate
       - name: SonarCloud scan
-        env:
-          SONAR_TOKEN: ${{secrets.SONAR_TOKEN}}
         if: ${{env.SONAR_TOKEN != ''}}
         uses: SonarSource/sonarqube-scan-action@2f77a1ec69fb1d595b06f35ab27e97605bdef703 # v5
         env:
